@@ -1,24 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple To-Do List</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Tasks</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <div class="container">
-    <h2>To-Do List</h2>
-    
-    <div class="input-group">
-      <input type="text" id="taskInput" placeholder="Add a new task...">
-      <button id="addBtn">Add</button>
+  <main class="app">
+    <div class="top">
+      <div>
+        <h1 id="greet">My tasks</h1>
+        <p class="date" id="date"></p>
+      </div>
+      <div class="badge" id="badge" title="Tasks left">0</div>
     </div>
 
-    <ul id="taskList"></ul>
-  </div>
+    <div class="add">
+      <input id="input" type="text" placeholder="Add a new task..." maxlength="120" autocomplete="off" aria-label="New task">
+      <button id="addBtn" type="button">Add</button>
+    </div>
 
-  <script src="script.js"></script>
+    <ul id="list" aria-live="polite"></ul>
+
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="12" y="8" width="40" height="48" rx="8"/>
+        <path d="M22 24h20M22 34h20M22 44h12"/>
+      </svg>
+      <b>All clear</b>
+      <span>Add a task to get started.</span>
+    </div>
+
+    <p class="tip" id="tip">Click any task to remove it.</p>
+  </main>
+
+<script src="script.js"></script>
 </body>
 </html>
